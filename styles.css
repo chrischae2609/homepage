@@ -1,0 +1,279 @@
+
+* {
+    box-sizing: border-box;
+    font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    /* background: linear-gradient(135deg, lightgray 50%, white 50%); */
+    background: rgb(201, 201, 201); 
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgb(31, 31, 31);
+    clip-path: polygon(0 0, 100% 30%, 100% 60%, 0 55%);
+    z-index: -1;
+}
+
+main {
+    margin-left: 15px;
+    margin-right: 15px;
+    /* background-color: white; */
+    
+}
+
+nav {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: black;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 2px 3px 5px 2px rgb(81, 80, 80);
+}
+
+.navLinks {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+}
+
+.navLinks a {
+    display: inline-block;
+    transition: transform 0.1s ease;
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 3px;
+    box-shadow: 0 1px 1px 1.5px rgb(105, 103, 103);
+}
+
+.navLinks a:hover {
+    cursor: pointer;
+}
+
+.navLinks a:active {
+    color: inherit;
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px 3px rgb(47, 47, 47);
+}
+
+
+#about {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    margin-top:  60px;
+    margin-bottom: 50px;
+    gap: 5px;
+    color: white;
+}
+
+.myImage {
+    width: 100%;
+    max-width: 250px;
+    aspect-ratio: 5 / 6;
+    background-color: rgb(194, 195, 196);
+    border-radius: 5px;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    color: black;
+}
+
+.aboutInfo {
+
+    padding: 10px;
+    border-radius: 5px;
+    height: 20%;
+    margin-top: 150px;
+    box-shadow: 2px 3px 5px 2px rgb(105, 103, 103);
+    max-width: 500px;
+}
+
+#projects {
+    padding-top: 30px;
+    text-align: center;
+}
+
+#projects h2 {
+    font-size: 2.5rem;
+    /* margin-left: 100px; */
+}
+
+#projectsFrame {
+    width:  90%;
+    max-width: 1000px;
+    height: 500px;
+    overflow: hidden;
+
+    border-radius: 10px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.arrows {
+    display: flex;
+    justify-content: center;
+    margin: 10px;
+    gap: 10px;
+}
+
+.prev, .next {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+
+.prev:hover, .next:hover {
+    cursor: pointer;
+    fill: rgb(127, 126, 126);
+}
+
+.prev:active {
+    transform: translateX(-2px)
+}
+
+.next:active {
+    transform: translateX(2px)
+}
+
+
+.slides {
+    display: flex;
+    align-items: center;
+    transition: transform 0.8s ease;
+    transform-style: preserve-3d;
+    
+} 
+
+
+.project {
+    min-width: 300px;
+    min-height: 500px;
+    margin-bottom: 0 10px;
+    display: flex;
+    border-radius: 10px;
+    flex-shrink: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    opacity: 0.6;
+    transform: scale(0.9);
+    background-color: rgb(156, 154, 154);
+}
+
+.project.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index:2;
+}
+
+
+.navDots {
+    display: flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 50px;
+    gap: 20px;
+    z-index: 5;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border: 1px solid black;
+    border-radius: 100%;
+}
+
+.dot.active {
+    background-color: rgb(0, 0, 0);
+}
+
+.dot:hover {
+    cursor: pointer;
+}
+
+#contact {
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    padding-bottom: 15px;
+    min-width: 100px;
+    max-width: 500px;
+    margin: auto;
+    margin-top: 180px;
+    box-shadow: 2px 3px 5px 2px rgb(105, 103, 103);
+    max-width: 500px;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    
+}
+
+#contact::before {
+    margin-top: 150px;
+    content: "";
+    position: absolute;
+    top: 200;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: rgb(31, 31, 31);
+    clip-path: polygon(100% 40%, 100% 10%, 0 15%, 0 85%);
+    z-index: -1;
+
+}
+
+#contact img {
+    width: 30px;
+    height: 30px;
+}
+
+#contact a {
+    text-decoration: none;
+    color: inherit;
+}
+
+#contact a:visited {
+    color: none;
+    text-decoration: none;
+}
+
+
+#contact img {
+    filter: brightness(1) invert(1);
+}
+
+#contact ul {
+    list-style: none;
+}
+
+footer {
+    margin-top: 200px;
+    text-align: center;
+    font-weight: bold;
+}
